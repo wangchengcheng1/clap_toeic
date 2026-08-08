@@ -27,8 +27,13 @@ export const PROMPT_TABS: PromptTab[] = [
     id: 'toeic',
     label: 'TOEIC',
     buildText: (word: string) => {
-      const cleaned = word.replace(/\s*\(\d+%\)\s*$/gm, '').trimEnd();
-      return `${cleaned}`;
+      const cleaned = word
+        .replace(/\s*\(\d+%\)\s*$/gm, '')
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .join('\n');
+      return cleaned;
     },
   },
 ];
